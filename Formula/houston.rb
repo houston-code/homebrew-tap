@@ -3,8 +3,8 @@
 class Houston < Formula
   desc "Coding agent in your terminal: bring your own model"
   homepage "https://houstoncode.ai"
-  url "https://github.com/houston-code/houston/releases/download/v0.11.1/houston-cli.cjs"
-  sha256 "771b5cd2a38cf62ef5eb802d14cfe2dcfa0e9f80468a7db1e9bedafeb7ae1358"
+  url "https://github.com/houston-code/houston/releases/download/v0.12.0/houston-cli.cjs"
+  sha256 "4e6ce7db510fb6064f88f9bb8e138b784100686f07ba347819e32f21a69cae1a"
   license "Apache-2.0"
 
   depends_on "node"
