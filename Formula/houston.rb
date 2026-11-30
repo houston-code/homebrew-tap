@@ -3,16 +3,26 @@
 class Houston < Formula
   desc "Coding agent in your terminal: bring your own model"
   homepage "https://houstoncode.ai"
-  url "https://github.com/houston-code/houston/releases/download/v0.12.0/houston-cli.cjs"
-  sha256 "4e6ce7db510fb6064f88f9bb8e138b784100686f07ba347819e32f21a69cae1a"
+  url "https://github.com/houston-code/houston/releases/download/v0.13.0/houston-cli.cjs"
+  sha256 "2ad86e7e1c3b04f1fcce0a03e6210b26cb582341e370cf37ede11a37ac1b6e1d"
   license "Apache-2.0"
 
   depends_on "node"
 
   def install
     libexec.install "houston-cli.cjs"
+    # Node's on-disk compile cache spares recompiling the bundle on every start. A
+    # NODE_COMPILE_CACHE the user set (even to empty) wins. HOUSTON_OWN_COMPILE_CACHE tells
+    # Houston the cache setting is the wrapper's, so it removes both from its environment
+    # and the programs it starts don't inherit them.
+    cache_dir = if OS.mac?
+      "$HOME/Library/Caches/houston/compile-cache"
+    else
+      "${XDG_CACHE_HOME:-$HOME/.cache}/houston/compile-cache"
+    end
     (bin/"houston").write <<~SH
       #!/bin/bash
+      if [ -z "${NODE_COMPILE_CACHE+set}" ]; then export NODE_COMPILE_CACHE="#{cache_dir}" HOUSTON_OWN_COMPILE_CACHE=1; fi
       exec "#{formula_opt_bin("node")}/node" "#{libexec}/houston-cli.cjs" "$@"
     SH
   end
